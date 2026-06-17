@@ -29,7 +29,7 @@
  * Author: Robert Haschke <rhaschke@techfak.uni-bielefeld.de>
  */
 
-#include <ros/ros.h>
+#include <rclcpp/rclcpp.hpp>
 #include <QApplication>
 #include <QVBoxLayout>
 
@@ -38,8 +38,7 @@
 #include "TransformBroadcaster.h"
 
 int main(int argc, char* argv[]) {
-  ros::init(argc, argv, "static_transform_publisher_gui",
-            ros::init_options::AnonymousName | ros::init_options::NoSigintHandler);
+  rclcpp::init(argc, argv);
   QApplication app(argc, argv);
 
   QWidget* main = new QWidget();
@@ -69,5 +68,6 @@ int main(int argc, char* argv[]) {
   main->show();
   int ret = app.exec();
   delete main;
+  rclcpp::shutdown();
   return ret;
 }
