@@ -1,4 +1,4 @@
-<package format="2">
+<package format="3">
   <name>agni_tf_tools</name>
   <version>0.1.6</version>
   <description>
@@ -7,39 +7,34 @@
   The rviz plugin also allows to configure the transform with an interactive marker.
   </description>
 
-  <!-- One maintainer tag required, multiple allowed, one person per tag -->
   <maintainer email="rhaschke@techfak.uni-bielefeld.de">Robert Haschke</maintainer>
 
-  <!-- One license tag required, multiple allowed, one license per tag -->
-  <!-- Commonly used license strings: -->
-  <!--   BSD, MIT, Boost Software License, GPLv2, GPLv3, LGPLv2.1, LGPLv3 -->
   <license>BSD</license>
 
+  <url type="website">https://wiki.ros.org/agni_tf_tools</url>
 
-  <!-- Url tags are optional, but mutiple are allowed, one per tag -->
-  <!-- Optional attribute type can be: website, bugtracker, or repository -->
-  <url type="website">http://wiki.ros.org/agni_tf_tools</url>
-
-
-  <!-- Author tags are optional, mutiple are allowed, one per tag -->
   <author email="rhaschke@techfak.uni-bielefeld.de">Robert Haschke</author>
 
-
-  <!-- The *_depend tags are used to specify dependencies -->
-  <!-- Dependencies can be catkin packages or system dependencies -->
-  <buildtool_depend>catkin</buildtool_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
 
   <build_depend>qtbase5-dev</build_depend>
-  <build_depend>eigen</build_depend>
+  <build_depend>eigen3</build_depend>
+  <build_depend>libboost-program-options-dev</build_depend>
 
-  <depend>roscpp</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
   <depend>tf2_geometry_msgs</depend>
   <depend>tf2_ros</depend>
-  <depend>rviz</depend>
+  <depend>rviz2</depend>
+  <depend>rviz_common</depend>
+  <depend>rviz_default_plugins</depend>
+  <depend>geometry_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>interactive_markers</depend>
+  <depend>angles</depend>
 
-  <!-- The export tag contains other, unspecified, tags -->
   <export>
-    <!-- Other tools can request additional information be placed here -->
+    <build_type>ament_cmake</build_type>
     <rviz plugin="${prefix}/plugin_description.xml"/>
   </export>
 </package>
