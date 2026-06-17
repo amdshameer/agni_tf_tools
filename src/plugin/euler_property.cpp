@@ -31,14 +31,14 @@
 
 #include <QStringList>
 #include <QDoubleSpinBox>
-#include <rviz/properties/float_property.h>
-#include <rviz/properties/status_property.h>
+#include <rviz_common/properties/float_property.hpp>
+#include <rviz_common/properties/status_property.hpp>
 #include <angles/angles.h>
-#include <boost/format.hpp>
-#include <boost/assign/list_of.hpp>
+#include <sstream>
 #include "euler_property.h"
 
-namespace rviz {
+namespace rviz_common {
+namespace properties {
 
 class SpinBoxFloatProperty : public FloatProperty
 {
@@ -142,8 +142,8 @@ void EulerProperty::setEulerAngles(double e1, double e2, double e3, bool normali
 }
 
 void EulerProperty::setEulerAxes(const QString& axes_spec) {
-  static const std::vector<QString> xyzNames = boost::assign::list_of("x")("y")("z");
-  static const std::vector<QString> rpyNames = boost::assign::list_of("roll")("pitch")("yaw");
+  static const std::vector<QString> xyzNames = {"x", "y", "z"};
+  static const std::vector<QString> rpyNames = {"roll", "pitch", "yaw"};
   const std::vector<QString>* names = &xyzNames;
 
   if (axes_string_ == axes_spec)
@@ -171,18 +171,21 @@ void EulerProperty::setEulerAxes(const QString& axes_spec) {
   ++pc; // advance to first axis char
 
   // need to have 3 axes specs
-  if (sAxes.end() - pc != 3)
-    throw invalid_axes(
-        (boost::format("Invalid axes spec: %s. Expecting 3 chars from [xyz]") % axes_spec.toStdString())
-            .str());
+  if (sAxes.end() - pc != 3) {
+    std::ostringstream oss;
+    oss << "Invalid axes spec: " << axes_spec.toStdString() << ". Expecting 3 chars from [xyz]";
+    throw invalid_axes(oss.str());
+  }
 
   // parse axes specs into indexes
   uint axes[3];
   for (uint i = 0; i < 3; ++i, ++pc) {
     int idx = pc->toLatin1() - 'x';
-    if (idx < 0 || idx > 2)
-      throw invalid_axes(
-          (boost::format("invalid axis char: %c (only xyz allowed)") % pc->unicode()).str());
+    if (idx < 0 || idx > 2) {
+      std::ostringstream oss;
+      oss << "invalid axis char: " << static_cast<char>(pc->unicode()) << " (only xyz allowed)";
+      throw invalid_axes(oss.str());
+    }
     if (i > 0 && axes[i - 1] == static_cast<uint>(idx))
       throw invalid_axes("consecutive axes need to be different");
     axes[i] = idx;
@@ -296,8 +299,6 @@ void EulerProperty::load(const Config& config) {
   float euler[3];
   if (config.mapGetString("axes", &axes) && config.mapGetFloat("e1", euler + 0) &&
       config.mapGetFloat("e2", euler + 1) && config.mapGetFloat("e3", euler + 2)) {
-    // Setting the value once is better than letting the Property class
-    // load all parameters independently, which would result in 4 update calls
     setEulerAxes(axes);
     for (float& e : euler)
       e = angles::from_degrees(e);
@@ -306,8 +307,6 @@ void EulerProperty::load(const Config& config) {
 }
 
 void EulerProperty::save(Config config) const {
-  // Saving the child values explicitly avoids having Property::save()
-  // save the summary string version of the property.
   config.mapSetValue("axes", axes_string_);
   config.mapSetValue("e1", euler_[0]->getValue());
   config.mapSetValue("e2", euler_[1]->getValue());
@@ -322,4 +321,5 @@ void EulerProperty::setReadOnly(bool read_only) {
     e->setReadOnly(read_only);
 }
 
-} // end namespace rviz
+} // end namespace properties
+} // end namespace rviz_common
