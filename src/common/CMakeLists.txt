@@ -1,14 +1,22 @@
 set(CMAKE_AUTOUIC ON)
 
 add_library(${PROJECT_NAME} STATIC
-   EulerWidget.cpp
-   TransformWidget.cpp
-   FramesWidget.cpp
-   TransformBroadcaster.cpp
-   ${UI_SOURCES}
+  EulerWidget.cpp
+  TransformWidget.cpp
+  FramesWidget.cpp
+  TransformBroadcaster.cpp
 )
-target_link_libraries(${PROJECT_NAME} ${catkin_LIBRARIES} ${QT_LIBRARIES})
+ament_target_dependencies(${PROJECT_NAME}
+  rclcpp
+  tf2_ros
+  geometry_msgs
+  angles
+)
+target_link_libraries(${PROJECT_NAME}
+  Qt5::Widgets
+  Eigen3::Eigen
+)
 
 set_target_properties(${PROJECT_NAME} PROPERTIES
-   POSITION_INDEPENDENT_CODE ON
+  POSITION_INDEPENDENT_CODE ON
 )
