@@ -2,18 +2,20 @@
 add_executable(${PROJECT_NAME}_static_transform_publisher
   static_transform_broadcaster_program.cpp
 )
+ament_target_dependencies(${PROJECT_NAME}_static_transform_publisher
+  rclcpp
+  tf2_ros
+  geometry_msgs
+)
 target_link_libraries(${PROJECT_NAME}_static_transform_publisher
-  ${catkin_LIBRARIES}
-  ${Boost_LIBRARIES}
+  Boost::program_options
+  Eigen3::Eigen
 )
 set_target_properties(${PROJECT_NAME}_static_transform_publisher
   PROPERTIES OUTPUT_NAME static_transform_publisher
 )
 
-## QT stuff ##
-# Find includes in corresponding build directories
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
-# Instruct cmake to run moc automatically when needed
 set(CMAKE_AUTOMOC ON)
 
 add_subdirectory(common)
@@ -23,11 +25,14 @@ include_directories(common)
 add_executable(${PROJECT_NAME}_static_transform_publisher_gui
   static_transform_publisher_gui.cpp
 )
+ament_target_dependencies(${PROJECT_NAME}_static_transform_publisher_gui
+  rclcpp
+  tf2_ros
+  geometry_msgs
+)
 target_link_libraries(${PROJECT_NAME}_static_transform_publisher_gui
-  ${catkin_LIBRARIES}
-  ${Boost_LIBRARIES}
   ${PROJECT_NAME}
-  ${QT_LIBRARIES}
+  Qt5::Widgets
 )
 set_target_properties(${PROJECT_NAME}_static_transform_publisher_gui
   PROPERTIES OUTPUT_NAME static_transform_publisher_gui
@@ -40,7 +45,7 @@ add_subdirectory(plugin)
 install(TARGETS
   ${PROJECT_NAME}_static_transform_publisher
   ${PROJECT_NAME}_static_transform_publisher_gui
-  ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
-  LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
-  RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+  ARCHIVE DESTINATION lib
+  LIBRARY DESTINATION lib
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
